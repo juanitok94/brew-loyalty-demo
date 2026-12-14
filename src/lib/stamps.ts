@@ -18,6 +18,13 @@ type Entry = {
 // In-memory store — persists for the lifetime of the server process (demo mode).
 export const store = new Map<string, Entry>();
 
+// Demo card that is always there, so the staff screen finds "1589" on any
+// phone, even right after the server restarts. Number is a 555 demo number.
+const DEMO_CARDS: Entry[] = [
+  { phone: "+18285551589", name: "John", stamps: 4, redeemed: 0, lastVisit: today() },
+];
+for (const card of DEMO_CARDS) store.set(card.phone, { ...card });
+
 export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
   if (digits.length === 10) return `+1${digits}`;
